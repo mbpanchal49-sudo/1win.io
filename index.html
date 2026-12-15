@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1win — Casino, Sportsbook & Live Games</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Oswald (for bold condensed hero typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome & Phosphor Icons for crisp UI & game icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071019',
+              900: '#09131e',
+              850: '#0b1623',
+              800: '#0e1828',
+              750: '#122033',
+              700: '#162438',
+              600: '#1e3148',
+            },
+            brand: {
+              blue: '#0075ff',
+              blueHover: '#1a84ff',
+              tealActive: '#1b4664',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar hiding for horizontal carousels */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle dark scrollbar for main page & sidebar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09131e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b2d44;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #274060;
+    }
+
+    /* Live indicator pulse */
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.15); }
+    }
+    .live-dot {
+      animation: pulse-live 1.6s infinite ease-in-out;
+    }
+
+    /* Game card hover lift */
+    .game-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Modal entrance animation */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#09131e] text-white font-sans antialiased selection:bg-[#0075ff] selection:text-white overflow-x-hidden">
+
+  <!-- ==================== TOP NAVIGATION HEADER ==================== -->
+  <header class="sticky top-0 z-40 h-16 bg-[#09131e]/95 backdrop-blur-md border-b border-white/[0.06] px-3 sm:px-5 flex items-center justify-between gap-2">
+    <!-- Left: Mobile Sidebar Trigger + 1win Logo + Top Nav Icon Pill -->
+    <div class="flex items-center gap-3 sm:gap-5">
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-[#162438] hover:bg-[#1e3148] text-slate-200 transition">
+        <i class="fa-solid fa-bars text-sm"></i>
+      </button>
+
+      <!-- Brand Logo (1win with festive green tree accent) -->
+      <a href="#top" onclick="setActiveNav('home'); return false;" class="flex items-center select-none group">
+        <span class="text-2xl sm:text-[27px] font-black italic tracking-tighter text-white leading-none">
+          1<span class="text-white">win</span>
+        </span>
+        <!-- Festive green Christmas tree accent matching screenshot -->
+        <svg class="w-4 h-5 -ml-0.5 -mt-1 text-emerald-400 drop-shadow-[0_0_6px_rgba(52,211,153,0.45)] group-hover:scale-110 transition-transform" viewBox="0 0 24 28" fill="none">
+          <path d="M12 2L5 11H9L4 18H9L3 24H21L15 18H20L15 11H19L12 2Z" fill="url(#treeGrad)"/>
+          <rect x="10.5" y="24" width="3" height="3" rx="0.8" fill="#92400e"/>
+          <circle cx="10" cy="14" r="1.1" fill="#fbbf24"/>
+          <circle cx="14.5" cy="19.5" r="1.2" fill="#f87171"/>
+          <circle cx="12" cy="8.5" r="1" fill="#60a5fa"/>
+          <defs>
+            <linearGradient id="treeGrad" x1="12" y1="2" x2="12" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#34d399"/>
+              <stop offset="1" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </a>
+
+      <!-- Pill Navigation Tabs (Home active, Casino, Free money, Sports) -->
+      <nav aria-label="Primary Sections" class="hidden md:flex items-center bg-[#0b1520] p-1 rounded-xl border border-[#18293b]">
+        <button data-nav="home" onclick="setActiveNav('home')" class="top-nav-pill px-3.5 h-9 rounded-lg flex items-center gap-2 bg-[#1e4263] text-white text-xs font-bold shadow-sm transition">
+          <i class="fa-solid fa-house text-xs"></i>
+          <span>Home</span>
+        </button>
+        <button data-nav="casino" onclick="setActiveNav('casino')" class="top-nav-pill px-3.5 h-9 rounded-lg flex items-center gap-2 text-slate-300 hover:text-white hover:bg-[#162438]/60 text-xs font-semibold transition">
+          <i class="fa-solid fa-spade text-xs text-sky-300/80"></i>
+          <span>Casino</span>
+        </button>
+        <button data-nav="freemoney" onclick="setActiveNav('freemoney')" class="top-nav-pill px-3.5 h-9 rounded-lg flex items-center gap-2 text-slate-300 hover:text-white hover:bg-[#162438]/60 text-xs font-semibold transition">
+          <span class="w-4 h-4 rounded-full bg-sky-300/20 text-sky-300 flex items-center justify-center text-[10px] font-black">$</span>
+          <span>Free money</span>
+        </button>
+        <button data-nav="sports" onclick="setActiveNav('sports')" class="top-nav-pill px-3.5 h-9 rounded-lg flex items-center gap-2 text-slate-300 hover:text-white hover:bg-[#162438]/60 text-xs font-semibold transition">
+          <i class="fa-solid fa-futbol text-xs text-sky-300/80"></i>
+          <span>Sports</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Right: Login & Registration CTA Buttons -->
+    <div id="authButtonsContainer" class="flex items-center gap-2.5">
+      <button onclick="openAuthModal('login')" class="px-4 sm:px-5 py-2.5 rounded-xl bg-[#16283c] hover:bg-[#1e354f] text-white text-xs sm:text-sm font-semibold transition border border-white/[0.06] active:scale-[0.98]">
+        Login
+      </button>
+      <button onclick="openAuthModal('register')" class="px-4 sm:px-6 py-2.5 rounded-xl bg-[#0075ff] hover:bg-[#1a84ff] text-white text-xs sm:text-sm font-semibold shadow-[0_4px_16px_rgba(0,117,255,0.4)] transition active:scale-[0.98]">
+        Registration
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE (SIDEBAR + DASHBOARD) ==================== -->
+  <div class="flex min-h-[calc(100vh-4rem)] relative">
+
+    <!-- Mobile Backdrop for Sidebar -->
+    <div id="sidebarBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- ==================== COLLAPSIBLE LEFT SIDEBAR ==================== -->
+    <aside id="leftSidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-[250px] bg-[#09131e] border-r border-white/[0.06] flex flex-col justify-between transition-all duration-300 -translate-x-full lg:translate-x-0 select-none shrink-0">
+      
+      <!-- Collapse / Expand Floating Toggle Pill (<< / >>) -->
+      <button id="sidebarCollapseBtn" onclick="toggleSidebarCollapse()" title="Toggle Sidebar" class="hidden lg:flex items-center justify-center w-7 h-7 rounded-full bg-[#162438] hover:bg-[#223754] border border-white/10 text-slate-300 hover:text-white shadow-lg absolute -right-3.5 top-28 z-20 transition">
+        <i id="collapseIcon" class="fa-solid fa-angles-left text-[11px]"></i>
+      </button>
+
+      <!-- Scrollable Top & Middle Menu Content -->
+      <div class="p-3 space-y-2.5 overflow-y-auto no-scrollbar flex-1">
+        
+        <!-- 1. User Login Prompt Card -->
+        <button onclick="openAuthModal('login')" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#0f1c2e] hover:bg-[#15263d] border border-white/[0.05] transition group">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div class="w-9 h-9 rounded-full bg-[#1b2e47] flex items-center justify-center text-slate-300 shrink-0 group-hover:bg-[#0075ff] group-hover:text-white transition">
+              <i class="fa-solid fa-user text-sm"></i>
+            </div>
+            <span class="sidebar-label text-sm font-semibold text-white truncate">Log in</span>
+          </div>
+          <i class="sidebar-label fa-solid fa-chevron-right text-xs text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
+        </button>
+
+        <!-- 2. Free Money Promo Mini Card with Cash Stack Graphic -->
+        <div onclick="showToast('Free Money Wheel & Daily Cash drops unlocked!')" class="cursor-pointer relative overflow-hidden rounded-xl bg-gradient-to-r from-[#2c332b] via-[#3c453a] to-[#525e4f] p-3 border border-white/10 hover:brightness-110 transition group">
+          <div class="relative z-10 max-w-[115px]">
+            <p class="sidebar-label text-xs font-bold leading-tight text-white">Free<br/>money</p>
+            <span class="sidebar-collapsed-only hidden text-[10px] font-bold text-emerald-300 text-center block">FREE</span>
+          </div>
+          <!-- Stylized Dollar Cash Bundle SVG -->
+          <svg class="w-16 h-12 absolute right-1 bottom-0.5 transform group-hover:scale-105 transition-transform" viewBox="0 0 80 60" fill="none">
+            <rect x="14" y="24" width="52" height="24" rx="3" transform="rotate(-12 14 24)" fill="#85bb65" stroke="#3f6212" stroke-width="1.5"/>
+            <rect x="18" y="18" width="52" height="24" rx="3" transform="rotate(-6 18 18)" fill="#a3e635" stroke="#365314" stroke-width="1.5"/>
+            <rect x="20" y="13" width="52" height="24" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+            <circle cx="46" cy="25" r="6" fill="#22c55e" fill-opacity="0.35"/>
+            <text x="43" y="29" fill="#14532d" font-size="11" font-weight="bold">$</text>
+            <rect x="38" y="12" width="12" height="26" fill="#fbbf24" fill-opacity="0.85"/>
+          </svg>
+        </div>
+
+        <!-- 3. 1win Token (1WIN) Live Ticker Widget -->
+        <div onclick="showToast('1WIN Token: $0.02424078 USDT (-6.07% 24h)')" class="cursor-pointer flex items-center gap-2.5 p-2.5 rounded-xl bg-[#0e1a2b] hover:bg-[#14243b] border border-white/[0.04] transition">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-700 flex items-center justify-center text-[#09131e] font-black text-[11px] shrink-0 shadow-[0_0_10px_rgba(245,158,11,0.35)]">
+            1W
+          </div>
+          <div class="sidebar-label min-w-0 flex-1">
+            <div class="flex items-center gap-1 text-xs font-semibold text-white truncate">
+              <span>1win Token</span>
+              <span class="text-slate-400 font-normal">(1WIN)</span>
+            </div>
+            <div class="text-[10px] font-medium text-slate-400 truncate">
+              USDT 0.02424078 <span class="text-rose-400 font-semibold">-6.07%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-px bg-white/[0.06] my-1"></div>
+
+        <!-- 4. Sidebar Navigation Links -->
+        <nav class="space-y-1">
+          <button onclick="scrollToSection('gamesSection')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-[#142338] transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-spade w-5 text-center text-slate-400"></i>
+              <span class="sidebar-label text-[13px] font-medium">Casino</span>
+            </span>
+            <i class="sidebar-label fa-solid fa-chevron-down text-[10px] text-slate-500"></i>
+          </button>
+
+          <button onclick="scrollToSection('matchesSection')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-[#142338] transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-baseball-bat-ball w-5 text-center text-slate-400"></i>
+              <span class="sidebar-label text-[13px] font-medium">Sports</span>
+            </span>
+            <i class="sidebar-label fa-solid fa-chevron-down text-[10px] text-slate-500"></i>
+          </button>
+
+          <button onclick="showToast('1win Markets & Crypto Futures Trading')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-[#142338] transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-chart-line w-5 text-center text-slate-400"></i>
+              <span class="sidebar-label text-[13px] font-medium">Markets</span>
+            </span>
+            <i class="sidebar-label fa-solid fa-chevron-down text-[10px] text-slate-500"></i>
+          </button>
+
+          <button onclick="showToast('Betwave Social Betting Feed')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-[#142338] transition">
+            <span class="flex items-center gap-3">
+              <span class="w-5 text-center font-black text-xs text-slate-400">B</span>
+              <span class="sidebar-label text-[13px] font-medium">Betwave</span>
+            </span>
+            <i class="sidebar-label fa-solid fa-chevron-down text-[10px] text-slate-500"></i>
+          </button>
+
+          <button onclick="showToast('You have 1 Welcome Bonus (+500% Deposit) available!')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-[#142338] transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-gift w-5 text-center text-slate-400"></i>
+              <span class="sidebar-label text-[13px] font-medium">Bonuses</span>
+            </span>
+            <span class="sidebar-label px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#ff6b2c] text-white leading-none">1</span>
+          </button>
+
+          <button onclick="showToast('VIP Loyalty Program: Earn 1win Coins on every bet!')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-[#142338] transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-trophy w-5 text-center text-slate-400"></i>
+              <span class="sidebar-label text-[13px] font-medium truncate">VIP loyalty program</span>
+            </span>
+          </button>
+
+          <button onclick="showToast('Exclusive VIP Club Concierge & Cashback')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-[#142338] transition">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-crown w-5 text-center text-slate-400"></i>
+              <span class="sidebar-label text-[13px] font-medium">VIP club</span>
+            </span>
+          </button>
+        </nav>
+
+        <!-- 5. 1win for Windows App Download Banner Card -->
+        <div onclick="showToast('Downloading 1win Desktop App for Windows (v4.12)...')" class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl bg-[#112035] hover:bg-[#172b47] border border-white/[0.06] transition group">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-[#1d3554] flex items-center justify-center text-sky-300 shrink-0">
+              <i class="fa-brands fa-windows text-base"></i>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p class="text-xs font-bold text-white truncate">1win for Windows</p>
+              <p class="text-[10px] text-slate-400 leading-tight truncate">Instant access to the<br/>platform with our app</p>
+            </div>
+          </div>
+          <i class="sidebar-label fa-solid fa-chevron-right text-[10px] text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
+        </div>
+
+        <!-- 6. Social Icon Buttons + Language Selector (EN) -->
+        <div class="flex items-center justify-between gap-1.5 pt-1">
+          <div class="flex items-center gap-1.5 sidebar-social-group">
+            <button onclick="showToast('Opening WhatsApp Support')" title="WhatsApp" class="w-8 h-8 rounded-lg bg-[#142338] hover:bg-emerald-600/30 hover:text-emerald-400 text-slate-300 flex items-center justify-center transition">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+            </button>
+            <button onclick="showToast('Opening Official 1win Telegram Channel')" title="Telegram" class="w-8 h-8 rounded-lg bg-[#142338] hover:bg-sky-500/30 hover:text-sky-400 text-slate-300 flex items-center justify-center transition">
+              <i class="fa-brands fa-telegram text-sm"></i>
+            </button>
+            <button onclick="showToast('Opening Official Instagram')" title="Instagram" class="sidebar-label w-8 h-8 rounded-lg bg-[#142338] hover:bg-pink-500/30 hover:text-pink-400 text-slate-300 flex items-center justify-center transition">
+              <i class="fa-brands fa-instagram text-sm"></i>
+            </button>
+            <button onclick="showToast('More Social Channels')" title="More" class="sidebar-label w-7 h-8 rounded-lg bg-[#142338] hover:bg-[#1e3148] text-slate-300 flex items-center justify-center transition">
+              <i class="fa-solid fa-ellipsis-vertical text-xs"></i>
+            </button>
+          </div>
+
+          <!-- Language Selector Pill -->
+          <button onclick="toggleLanguage(this)" class="sidebar-label flex items-center gap-1.5 px-2.5 h-8 rounded-lg bg-[#142338] hover:bg-[#1e3148] text-xs font-semibold text-white transition">
+            <span class="text-sm leading-none">🇬🇧</span>
+            <span id="langText">EN</span>
+            <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 7. Sticky Bottom Support 24/7 Bar -->
+      <div class="p-3 border-t border-white/[0.06] bg-[#09131e]">
+        <button onclick="showToast('24/7 Live Chat Support Connected — Average wait: 15s')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#112035] hover:bg-[#182d4a] text-slate-200 transition">
+          <span class="flex items-center gap-2.5">
+            <i class="fa-solid fa-headset text-sky-400 text-sm"></i>
+            <span class="sidebar-label text-xs font-semibold">Support</span>
+          </span>
+          <span class="sidebar-label px-2 py-0.5 rounded-full bg-[#1e3554] text-[10px] font-bold text-sky-300">24/7</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN DASHBOARD CONTENT AREA ==================== -->
+    <main id="top" class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 space-y-7">
+
+      <!-- ==================== HERO PROMO BENTO GRID ==================== -->
+      <section aria-label="Featured Promotions" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
+        
+        <!-- Main Banner (7 cols on lg): VIP LOYALTY PROGRAM -->
+        <div class="lg:col-span-7 relative overflow-hidden rounded-2xl min-h-[215px] sm:min-h-[250px] bg-gradient-to-r from-[#07131e] via-[#183852] to-[#c4d5e3] p-5 sm:p-7 flex flex-col justify-between border border-white/10 group">
+          <!-- Bright Spotlight behind Trophy -->
+          <div class="absolute right-6 top-1/2 -translate-y-1/2 w-72 h-72 bg-white/45 rounded-full blur-3xl pointer-events-none"></div>
+
+          <!-- Left Bold Condensed Typography -->
+          <div class="relative z-10 max-w-[60%]">
+            <h1 class="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-[54px] leading-[0.94] tracking-tight text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.45)]">
+              VIP LOYALTY<br/>PROGRAM
+            </h1>
+          </div>
+
+          <!-- Bottom Left White CTA Button ("Go") -->
+          <div class="relative z-10 mt-6">
+            <button onclick="showToast('Welcome to VIP Loyalty Program!')" class="px-6 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-[#09131e] font-bold text-xs sm:text-sm shadow-lg transition transform active:scale-95">
+              Go
+            </button>
+          </div>
+
+          <!-- Photorealistic Metallic Chrome Silver 1W Trophy Cup SVG -->
+          <svg class="w-52 sm:w-64 lg:w-72 h-auto absolute right-1 sm:right-4 -bottom-4 pointer-events-none select-none group-hover:scale-105 transition-transform duration-500" viewBox="0 0 280 240" fill="none">
+            <defs>
+              <linearGradient id="chromeBody" x1="75" y1="25" x2="205" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="18%" stop-color="#334155"/>
+                <stop offset="36%" stop-color="#090d16"/>
+                <stop offset="52%" stop-color="#94a3b8"/>
+                <stop offset="68%" stop-color="#0f172a"/>
+                <stop offset="86%" stop-color="#e2e8f0"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+              <linearGradient id="chromeHandle" x1="40" y1="40" x2="240" y2="150" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="40%" stop-color="#1e293b"/>
+                <stop offset="70%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <linearGradient id="rimGloss" x1="80" y1="24" x2="200" y2="42" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffffff"/>
+                <stop offset="0.45" stop-color="#475569"/>
+                <stop offset="1" stop-color="#f1f5f9"/>
+              </linearGradient>
+            </defs>
+            <!-- Ornate S-Curve Left & Right Handles -->
+            <path d="M90 48C50 38 34 74 50 108C63 136 90 144 108 148" stroke="url(#chromeHandle)" stroke-width="13" stroke-linecap="round"/>
+            <path d="M90 48C50 38 34 74 50 108C63 136 90 144 108 148" stroke="#ffffff" stroke-width="2" stroke-opacity="0.65" stroke-linecap="round"/>
+            <path d="M190 48C230 38 246 74 230 108C217 136 190 144 172 148" stroke="url(#chromeHandle)" stroke-width="13" stroke-linecap="round"/>
+            <path d="M190 48C230 38 246 74 230 108C217 136 190 144 172 148" stroke="#ffffff" stroke-width="2" stroke-opacity="0.65" stroke-linecap="round"/>
+            <!-- Trophy Bowl -->
+            <path d="M80 30H200L187 120C183 149 165 170 140 170C115 170 97 149 93 120L80 30Z" fill="url(#chromeBody)" stroke="url(#rimGloss)" stroke-width="3.5"/>
+            <!-- Rim Collar -->
+            <ellipse cx="140" cy="30" rx="60" ry="8" fill="#1e293b" stroke="#f8fafc" stroke-width="2"/>
+            <!-- Specular Lens Flare on Rim -->
+            <circle cx="114" cy="48" r="14" fill="white" fill-opacity="0.35"/>
+            <circle cx="114" cy="48" r="5" fill="white" fill-opacity="0.9"/>
+            <!-- Stem & Pedestal -->
+            <path d="M126 168H154L162 212H118L126 168Z" fill="url(#chromeBody)"/>
+            <ellipse cx="140" cy="176" rx="22" ry="5" fill="#cbd5e1"/>
+            <rect x="94" y="210" width="92" height="26" rx="6" fill="#090f18" stroke="#94a3b8" stroke-width="2"/>
+            <!-- Embossed Metallic 1W Logo -->
+            <text x="114" y="108" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="36" letter-spacing="-2">1W</text>
+          </svg>
+        </div>
+
+        <!-- Middle Card (3 cols on lg): Free money - Range Rover -->
+        <div onclick="showToast('Free Money Giveaway: Win a Range Rover & daily cash prizes!')" class="lg:col-span-3 cursor-pointer relative overflow-hidden rounded-2xl min-h-[215px] sm:min-h-[250px] bg-gradient-to-b from-[#9c846b] via-[#8b735b] to-[#7a644e] p-5 flex flex-col justify-between border border-white/10 group">
+          <div class="relative z-10">
+            <h2 class="text-base sm:text-lg font-bold text-white leading-snug">Free money</h2>
+            <p class="text-xs text-white/90 mt-1 leading-relaxed">Range Rover<br/>and other prizes</p>
+          </div>
+
+          <!-- Detailed Glossy Black Range Rover SUV Illustration -->
+          <svg class="w-48 sm:w-52 h-auto self-end -mr-6 -mb-3 group-hover:translate-x-[-4px] transition-transform duration-300" viewBox="0 0 240 120" fill="none">
+            <ellipse cx="122" cy="106" rx="104" ry="10" fill="#000000" fill-opacity="0.55"/>
+            <!-- Sculpted Gloss Black Body -->
+            <path d="M22 72L42 40C48 32 58 28 70 28H172C185 28 196 35 203 46L220 67C226 72 228 79 226 87L223 96H20L17 85C16 79 18 75 22 72Z" fill="#0b0f17" stroke="#374151" stroke-width="1.5"/>
+            <!-- Roof Highlight -->
+            <path d="M68 29H172L186 42H54L68 29Z" fill="#1f2937"/>
+            <!-- Tinted Windshield & Side Glass -->
+            <path d="M52 44L66 33H168L186 47H52V44Z" fill="#334155"/>
+            <path d="M126 33H168L184 47H126V33Z" fill="#1e293b"/>
+            <!-- Range Rover Signature LED DRL Headlights -->
+            <path d="M22 72H48L44 78H20L22 72Z" fill="#f8fafc"/>
+            <path d="M74 72H106L102 78H72L74 72Z" fill="#f8fafc"/>
+            <!-- Front Mesh Grille -->
+            <rect x="46" y="72" width="28" height="10" rx="2" fill="#1f2937" stroke="#4b5563" stroke-width="1"/>
+            <!-- Lower Bumper Intake -->
+            <rect x="26" y="85" width="76" height="7" rx="2" fill="#111827" stroke="#374151" stroke-width="0.8"/>
+            <!-- Multi-Spoke Dark Alloy Wheels -->
+            <circle cx="116" cy="94" r="18" fill="#05070b" stroke="#4b5563" stroke-width="2.2"/>
+            <circle cx="116" cy="94" r="11" fill="#1f2937" stroke="#9ca3af" stroke-width="1.5"/>
+            <circle cx="116" cy="94" r="3" fill="#e5e7eb"/>
+            <circle cx="204" cy="92" r="16" fill="#05070b" stroke="#4b5563" stroke-width="2"/>
+            <circle cx="204" cy="92" r="9.5" fill="#1f2937" stroke="#9ca3af" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <!-- Right Card (2 cols on lg): Bonuses - 1 available bonus -->
+        <div onclick="showToast('1 Available Bonus: Claim +500% Welcome Package!')" class="lg:col-span-2 cursor-pointer relative overflow-hidden rounded-2xl min-h-[215px] sm:min-h-[250px] bg-gradient-to-b from-[#3b4c5e] via-[#4c5f73] to-[#5d7084] p-5 flex flex-col justify-between border border-white/10 group">
+          <div class="relative z-10">
+            <h2 class="text-base sm:text-lg font-bold text-white leading-snug">Bonuses</h2>
+          </div>
+
+          <!-- Bottom-left indicator + Matte Black Gift Box with Silver Satin Bow & 1W Charm -->
+          <div class="relative z-10 flex items-center gap-1.5 mt-auto">
+            <span class="w-4 h-4 rounded-full bg-white/25 flex items-center justify-center shrink-0">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+            </span>
+            <span class="text-xs text-white/95 font-medium">1 available bonus</span>
+          </div>
+
+          <svg class="w-36 sm:w-40 h-auto absolute -right-2 -bottom-4 pointer-events-none group-hover:scale-105 transition-transform duration-300" viewBox="0 0 160 140" fill="none">
+            <defs>
+              <linearGradient id="satinSilver" x1="20" y1="20" x2="140" y2="120" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffffff"/>
+                <stop offset="0.5" stop-color="#cbd5e1"/>
+                <stop offset="1" stop-color="#64748b"/>
+              </linearGradient>
+            </defs>
+            <!-- Luxury Satin Ribbon Loops -->
+            <path d="M80 48C55 20 24 30 36 52C46 66 70 56 80 48Z" fill="url(#satinSilver)" stroke="#94a3b8" stroke-width="1.2"/>
+            <path d="M80 48C105 20 136 30 124 52C114 66 90 56 80 48Z" fill="url(#satinSilver)" stroke="#94a3b8" stroke-width="1.2"/>
+            <!-- Ribbon Tails -->
+            <path d="M72 52L46 84L58 88L78 58Z" fill="#cbd5e1"/>
+            <path d="M88 52L114 84L102 88L82 58Z" fill="#e2e8f0"/>
+            <!-- Center Knot -->
+            <rect x="72" y="42" width="16" height="14" rx="4" fill="#f8fafc" stroke="#94a3b8"/>
+            <!-- Matte Black Box Lid -->
+            <rect x="22" y="52" width="116" height="22" rx="4" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+            <!-- Matte Black Box Base -->
+            <rect x="28" y="74" width="104" height="64" rx="4" fill="#090f18" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Vertical Silver Ribbon -->
+            <rect x="71" y="52" width="18" height="86" fill="url(#satinSilver)"/>
+            <!-- Metallic 1W Charm -->
+            <rect x="62" y="74" width="36" height="22" rx="5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.5"/>
+            <text x="67" y="89" fill="#f8fafc" font-size="13" font-weight="900" font-style="italic">1W</text>
+          </svg>
+        </div>
+
+      </section>
+
+      <!-- ==================== TOP MATCHES CAROUSEL SECTION ==================== -->
+      <section id="matchesSection" class="space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Top matches</h2>
+          <div class="flex items-center gap-2">
+            <button onclick="showToast('Viewing all 142 Live & Upcoming Cricket Matches')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#132236] hover:bg-[#1b304c] text-xs font-semibold text-white transition">
+              <span>All</span>
+              <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+            </button>
+            <button onclick="scrollCarousel('matchesCarousel', -320)" aria-label="Scroll Matches Left" class="w-8 h-8 rounded-xl bg-[#132236] hover:bg-[#1b304c] text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button onclick="scrollCarousel('matchesCarousel', 320)" aria-label="Scroll Matches Right" class="w-8 h-8 rounded-xl bg-[#132236] hover:bg-[#1b304c] text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Scrollable Match Cards -->
+        <div id="matchesCarousel" class="flex gap-3.5 overflow-x-auto no-scrollbar scroll-smooth pb-1">
+          
+          <!-- Match Card 1 -->
+          <div class="min-w-[290px] sm:min-w-[335px] rounded-2xl bg-[#0e1b2d] border border-white/[0.05] p-4 flex flex-col justify-between gap-3 hover:border-white/15 transition">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-baseball-bat-ball text-xs"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">National teams. Women. ODI. 1st ODI</p>
+                <p class="text-[11px] text-slate-400">Cricket</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#23192d] text-[#ff4d6d] text-[11px] font-bold">
+                <span class="w-2 h-2 rounded-full bg-[#ff4d6d] live-dot"></span>
+                Innings 1
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="placeQuickBet('India Women', '1.62')" class="px-2.5 py-1 rounded-lg bg-[#16273e] hover:bg-[#0075ff] text-xs font-bold transition">1 <span class="text-sky-300 ml-1">1.62</span></button>
+                <button onclick="placeQuickBet('Australia Women', '2.28')" class="px-2.5 py-1 rounded-lg bg-[#16273e] hover:bg-[#0075ff] text-xs font-bold transition">2 <span class="text-sky-300 ml-1">2.28</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Match Card 2 -->
+          <div class="min-w-[290px] sm:min-w-[335px] rounded-2xl bg-[#0e1b2d] border border-white/[0.05] p-4 flex flex-col justify-between gap-3 hover:border-white/15 transition">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-trophy text-xs"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">ICC. World Cup. ODI. ICC World Cup. Q...</p>
+                <p class="text-[11px] text-slate-400">Cricket</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#23192d] text-[#ff4d6d] text-[11px] font-bold">
+                <span class="w-2 h-2 rounded-full bg-[#ff4d6d] live-dot"></span>
+                Innings 1
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="placeQuickBet('Team 1', '1.85')" class="px-2.5 py-1 rounded-lg bg-[#16273e] hover:bg-[#0075ff] text-xs font-bold transition">1 <span class="text-sky-300 ml-1">1.85</span></button>
+                <button onclick="placeQuickBet('Team 2', '1.95')" class="px-2.5 py-1 rounded-lg bg-[#16273e] hover:bg-[#0075ff] text-xs font-bold transition">2 <span class="text-sky-300 ml-1">1.95</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Match Card 3 -->
+          <div class="min-w-[290px] sm:min-w-[335px] rounded-2xl bg-[#0e1b2d] border border-white/[0.05] p-4 flex flex-col justify-between gap-3 hover:border-white/15 transition">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-trophy text-xs"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">ICC. World Cup. ODI. ICC World Cup. Q...</p>
+                <p class="text-[11px] text-slate-400">Cricket</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#23192d] text-[#ff4d6d] text-[11px] font-bold">
+                <span class="w-2 h-2 rounded-full bg-[#ff4d6d] live-dot"></span>
+                Innings 1
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="placeQuickBet('Scotland', '1.48')" class="px-2.5 py-1 rounded-lg bg-[#16273e] hover:bg-[#0075ff] text-xs font-bold transition">1 <span class="text-sky-300 ml-1">1.48</span></button>
+                <button onclick="placeQuickBet('Netherlands', '2.55')" class="px-2.5 py-1 rounded-lg bg-[#16273e] hover:bg-[#0075ff] text-xs font-bold transition">2 <span class="text-sky-300 ml-1">2.55</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Match Card 4 -->
+          <div class="min-w-[290px] sm:min-w-[335px] rounded-2xl bg-[#0e1b2d] border border-white/[0.05] p-4 flex flex-col justify-between gap-3 hover:border-white/15 transition">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-globe text-xs"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">Youth national teams. U19 Asia Cup</p>
+                <p class="text-[11px] text-slate-400">Cricket</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#23192d] text-[#ff4d6d] text-[11px] font-bold">
+                <span class="w-2 h-2 rounded-full bg-[#ff4d6d] live-dot"></span>
+                Innings 1
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="placeQuickBet('India U19', '1.35')" class="px-2.5 py-1 rounded-lg bg-[#16273e] hover:bg-[#0075ff] text-xs font-bold transition">1 <span class="text-sky-300 ml-1">1.35</span></button>
+                <button onclick="placeQuickBet('Pakistan U19', '3.10')" class="px-2.5 py-1 rounded-lg bg-[#16273e] hover:bg-[#0075ff] text-xs font-bold transition">2 <span class="text-sky-300 ml-1">3.10</span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== 1WIN GAMES ROW ==================== -->
+      <section id="gamesSection" class="space-y-3.5">
+        <div class="flex items-center justify-between">
+          <button onclick="showToast('Opening All 1win Exclusive Originals')" class="flex items-center gap-2 text-lg sm:text-xl font-bold text-white hover:text-sky-400 transition">
+            <span>1win games</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="scrollCarousel('oneWinGamesRow', -360)" aria-label="Scroll Left" class="w-8 h-8 rounded-xl bg-[#132236] hover:bg-[#1b304c] text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button onclick="scrollCarousel('oneWinGamesRow', 360)" aria-label="Scroll Right" class="w-8 h-8 rounded-xl bg-[#132236] hover:bg-[#1b304c] text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="oneWinGamesRow" class="grid grid-flow-col auto-cols-[145px] sm:auto-cols-[162px] gap-3.5 overflow-x-auto no-scrollbar scroll-smooth pb-1">
+          
+          <!-- 1. LUCKY JET -->
+          <div onclick="launchGameDemo('LUCKY JET', '1WIN GAMES', '2,494')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#5b21b6] via-[#7c3aed] to-[#4c1d95] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/35 text-[9px] font-extrabold tracking-wider uppercase text-white/95">1WIN GAMES</span>
+              <div class="text-center leading-[0.95] mt-1">
+                <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow">LUCKY</div>
+                <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow">JET</div>
+              </div>
+              <!-- Illustrated Aviator Character with Sunglasses & Jetpack -->
+              <svg class="w-28 h-28 -mb-3 group-hover:-translate-y-1 transition-transform" viewBox="0 0 120 120" fill="none">
+                <!-- Jetpack Flame -->
+                <path d="M26 88C16 98 18 112 28 116C36 110 38 98 34 88H26Z" fill="#f97316"/>
+                <path d="M28 90C23 96 24 105 29 108C33 104 34 96 31 90H28Z" fill="#fde047"/>
+                <!-- Jetpack Cylinder -->
+                <rect x="22" y="56" width="18" height="34" rx="7" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                <!-- Yellow Flight Jacket -->
+                <path d="M36 76C36 66 48 60 62 60C76 60 88 66 88 76V116H36V76Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+                <path d="M56 62H68V116H56V62Z" fill="#1e293b"/>
+                <!-- Head & Spiky Brown Hair -->
+                <circle cx="62" cy="42" r="21" fill="#fed7aa"/>
+                <path d="M40 38C38 22 52 12 68 14C80 16 88 26 84 38C78 30 68 28 58 30C48 32 44 35 40 38Z" fill="#451a03"/>
+                <!-- Dark Aviator Sunglasses -->
+                <rect x="44" y="36" width="16" height="10" rx="3" fill="#090d16" stroke="#fbbf24" stroke-width="1.5"/>
+                <rect x="64" y="36" width="16" height="10" rx="3" fill="#090d16" stroke="#fbbf24" stroke-width="1.5"/>
+                <line x1="60" y1="40" x2="64" y2="40" stroke="#fbbf24" stroke-width="2"/>
+                <!-- Tactical Black Mask -->
+                <path d="M45 48H79L74 61H50L45 48Z" fill="#111827"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">2,494</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 2. ROCKET QUEEN -->
+          <div onclick="launchGameDemo('ROCKET QUEEN', '1WIN GAMES', '574')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#c026d3] via-[#d946ef] to-[#9333ea] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/35 text-[9px] font-extrabold tracking-wider uppercase text-white/95">1WIN GAMES</span>
+              <div class="text-center leading-[0.95] mt-1">
+                <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow">ROCKET</div>
+                <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow">QUEEN</div>
+              </div>
+              <!-- Blonde Anime Space Girl Illustration -->
+              <svg class="w-28 h-28 -mb-3 group-hover:-translate-y-1 transition-transform" viewBox="0 0 120 120" fill="none">
+                <!-- Long Blonde Pigtails -->
+                <path d="M42 36C26 46 22 76 28 104C36 96 42 74 46 54Z" fill="#fde047"/>
+                <path d="M78 36C94 46 98 76 92 104C84 96 78 74 74 54Z" fill="#fde047"/>
+                <!-- Torso & Pink Space Suit -->
+                <path d="M44 68C44 60 52 56 60 56C68 56 76 60 76 68L82 116H38L44 68Z" fill="#f472b6"/>
+                <!-- Face -->
+                <circle cx="60" cy="40" r="16" fill="#ffedd5"/>
+                <!-- Bangs & Visor -->
+                <path d="M44 36C46 22 74 22 76 36C70 30 50 30 44 36Z" fill="#facc15"/>
+                <rect x="46" y="23" width="28" height="8" rx="4" fill="#38bdf8" fill-opacity="0.85"/>
+                <!-- Eyes & Smile -->
+                <circle cx="54" cy="41" r="2" fill="#1e293b"/>
+                <circle cx="66" cy="41" r="2" fill="#1e293b"/>
+                <path d="M56 47Q60 51 64 47" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">574</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 3. COINFLIP -->
+          <div onclick="launchGameDemo('COINFLIP', '1WIN GAMES', '34')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#d97706] via-[#f59e0b] to-[#ea580c] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/35 text-[9px] font-extrabold tracking-wider uppercase text-white/95">1WIN GAMES</span>
+              <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow mt-1">COINFLIP</div>
+              <!-- 3D Tilted Spinning Gold Dollar Coin -->
+              <div class="w-24 h-24 rounded-full bg-gradient-to-br from-yellow-200 via-amber-400 to-amber-700 border-[5px] border-yellow-100/80 shadow-[0_12px_24px_rgba(120,53,15,0.6)] flex items-center justify-center mb-1 transform -rotate-12 group-hover:rotate-6 transition-transform">
+                <div class="w-16 h-16 rounded-full border-2 border-amber-600/50 flex items-center justify-center">
+                  <span class="text-4xl font-black text-amber-800">$</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">34</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 4. LIMBO -->
+          <div onclick="launchGameDemo('LIMBO', '1WIN GAMES', '76')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#78350f] via-[#b45309] to-[#f59e0b] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/35 text-[9px] font-extrabold tracking-wider uppercase text-white/95">1WIN GAMES</span>
+              <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow mt-1">LIMBO</div>
+              <!-- 1000x / 500x Multiplier Tiles -->
+              <div class="w-full space-y-2 mb-2 px-1">
+                <div class="py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 border border-white/40 text-center font-black text-xl text-white shadow-lg transform -rotate-6">1000x</div>
+                <div class="py-1.5 px-3 rounded-xl bg-[#090d16] border border-white/15 text-center font-extrabold text-sm text-white shadow-md transform rotate-3 translate-x-2">500x</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">76</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 5. CRASH -->
+          <div onclick="launchGameDemo('CRASH', '1WIN GAMES', '119')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#0284c7] via-[#0ea5e9] to-[#7dd3fc] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/35 text-[9px] font-extrabold tracking-wider uppercase text-white/95">1WIN GAMES</span>
+              <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow mt-1">CRASH</div>
+              <!-- Glowing White-Blue Energy Ring & Sphere -->
+              <div class="relative w-24 h-24 flex items-center justify-center mb-1">
+                <div class="w-24 h-12 rounded-full border-[6px] border-white shadow-[0_0_18px_#ffffff] rotate-[-25deg] absolute"></div>
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-900 via-blue-600 to-sky-200 shadow-xl"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">119</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 6. LUCKY ROAD -->
+          <div onclick="launchGameDemo('LUCKY ROAD', '1WIN GAMES', '62')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#064e3b] via-[#047857] to-[#10b981] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/35 text-[9px] font-extrabold tracking-wider uppercase text-white/95">1WIN GAMES</span>
+              <div class="text-center leading-[0.95] mt-1">
+                <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow">LUCKY</div>
+                <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow">ROAD</div>
+              </div>
+              <!-- Shiny Emerald Gem on Winding Metallic Path -->
+              <svg class="w-28 h-24 -mb-2" viewBox="0 0 120 100" fill="none">
+                <path d="M10 60Q45 45 60 72T115 62" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/>
+                <path d="M10 60Q45 45 60 72T115 62" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/>
+                <!-- Faceted Emerald Diamond -->
+                <polygon points="48,22 72,22 84,38 60,64 36,38" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+                <polygon points="48,22 72,22 60,38" fill="#6ee7b7"/>
+                <polygon points="36,38 60,38 60,64" fill="#059669"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">62</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 7. MINES -->
+          <div onclick="launchGameDemo('MINES', '1WIN GAMES', '24')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#0284c7] via-[#0ea5e9] to-[#38bdf8] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/35 text-[9px] font-extrabold tracking-wider uppercase text-white/95">1WIN GAMES</span>
+              <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow mt-1">MINES</div>
+              <!-- Glossy Dark Navy Naval Bombs -->
+              <svg class="w-28 h-24 -mb-2" viewBox="0 0 120 100" fill="none">
+                <circle cx="34" cy="42" r="15" fill="#1e3a8a"/>
+                <line x1="22" y1="30" x2="17" y2="25" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="68" cy="64" r="28" fill="url(#bombGrad)"/>
+                <rect x="78" y="34" width="10" height="8" rx="2" transform="rotate(35 78 34)" fill="#0f172a"/>
+                <path d="M86 34C92 26 98 26 102 20" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                <defs>
+                  <radialGradient id="bombGrad" cx="0.35" cy="0.3" r="0.7">
+                    <stop stop-color="#3b82f6"/>
+                    <stop offset="0.5" stop-color="#172554"/>
+                    <stop offset="1" stop-color="#090d16"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">24</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 8. BLACKJACK -->
+          <div onclick="launchGameDemo('BLACKJACK', '1WIN GAMES', '13')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#09152b] via-[#172e59] to-[#1e3a8a] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/45 text-[9px] font-extrabold tracking-wider uppercase text-white/95">1WIN GAMES</span>
+              <div class="font-display font-bold text-[22px] tracking-tight text-white drop-shadow mt-1">BLACKJACK</div>
+              <!-- Ace of Hearts, Jack & Ace of Spades Cards -->
+              <div class="relative w-28 h-24 flex items-center justify-center mb-1">
+                <div class="w-12 h-16 rounded-lg bg-white text-rose-600 font-black text-xs p-1.5 shadow-lg transform -rotate-18 -translate-x-5 translate-y-1">A♥</div>
+                <div class="w-13 h-18 rounded-lg bg-slate-100 text-slate-900 font-black text-xs p-1.5 shadow-xl transform -rotate-6 -translate-x-1">J♣</div>
+                <div class="w-14 h-20 rounded-xl bg-white text-slate-950 font-black text-sm p-1.5 shadow-2xl transform rotate-12 translate-x-4 flex flex-col justify-between">
+                  <span>A</span>
+                  <span class="text-2xl self-center">♠</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">13</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== ALL GAMES ROW ==================== -->
+      <section class="space-y-3.5">
+        <div class="flex items-center justify-between">
+          <button onclick="showToast('Browsing 11,400+ Casino Slots & Crash Games')" class="flex items-center gap-2 text-lg sm:text-xl font-bold text-white hover:text-sky-400 transition">
+            <span>All games</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="scrollCarousel('allGamesRow', -360)" aria-label="Scroll Left" class="w-8 h-8 rounded-xl bg-[#132236] hover:bg-[#1b304c] text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button onclick="scrollCarousel('allGamesRow', 360)" aria-label="Scroll Right" class="w-8 h-8 rounded-xl bg-[#132236] hover:bg-[#1b304c] text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="allGamesRow" class="grid grid-flow-col auto-cols-[145px] sm:auto-cols-[162px] gap-3.5 overflow-x-auto no-scrollbar scroll-smooth pb-1">
+          
+          <!-- 1. AVIATOR (SPRIBE) -->
+          <div onclick="launchGameDemo('AVIATOR', 'SPRIBE', '1,793')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#991b1b] via-[#dc2626] to-[#b91c1c] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/40 text-[9px] font-extrabold tracking-wider uppercase text-white/95">SPRIBE</span>
+              <div class="font-display font-bold text-[26px] tracking-tight text-white drop-shadow mt-1">AVIATOR</div>
+              <!-- White Stylized Biplane Vector -->
+              <svg class="w-28 h-24 mb-1 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" viewBox="0 0 120 90" fill="none">
+                <path d="M12 68C34 62 66 52 94 34" stroke="white" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+                <path d="M22 56L84 36L96 42L34 64L22 56Z" fill="white"/>
+                <path d="M44 38L74 28L78 33L48 43L44 38Z" fill="white"/>
+                <ellipse cx="96" cy="38" rx="3" ry="14" fill="white"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">1,793</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 2. ASTRONAUT (100HP) -->
+          <div onclick="launchGameDemo('ASTRONAUT', '100HP', '134')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#7f1d1d] via-[#b91c1c] to-[#991b1b] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/40 text-[9px] font-extrabold tracking-wider uppercase text-white/95">100HP</span>
+              <div class="font-display font-bold text-[23px] tracking-tight text-white drop-shadow mt-1">ASTRONAUT</div>
+              <!-- White Retro Rocket Ascending Diagonally -->
+              <svg class="w-28 h-24 mb-1 group-hover:translate-x-1 group-hover:-translate-y-1.5 transition-transform" viewBox="0 0 120 100" fill="none">
+                <path d="M36 74L78 24L88 34L46 84L36 74Z" stroke="white" stroke-width="2.5" fill="white" fill-opacity="0.15"/>
+                <path d="M78 24L94 16L88 34Z" fill="white"/>
+                <circle cx="68" cy="46" r="5" stroke="white" stroke-width="2"/>
+                <path d="M22 88L42 68" stroke="white" stroke-opacity="0.5" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">134</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 3. AVIATRIX -->
+          <div onclick="launchGameDemo('AVIATRIX', 'AVIATRIX', '69')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#1e1b4b] via-[#312e81] to-[#3b82f6] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/40 text-[9px] font-extrabold tracking-wider uppercase text-white/95">AVIATRIX</span>
+              <div class="font-display font-bold text-[25px] tracking-tight text-white drop-shadow mt-1">AVIATRIX</div>
+              <div class="w-24 h-24 flex items-center justify-center mb-1">
+                <i class="fa-solid fa-jet-fighter-up text-5xl text-sky-200 drop-shadow-[0_0_14px_rgba(125,211,252,0.8)]"></i>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">69</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 4. COIN UP HOT FIRE (3 OAKS GAMING) -->
+          <div onclick="launchGameDemo('COIN UP HOT FIRE', '3 OAKS GAMING', '369')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#7f1d1d] via-[#dc2626] to-[#f97316] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2 py-0.5 rounded-full bg-black/40 text-[8px] font-extrabold tracking-wider uppercase text-white/95">3 OAKS GAMING</span>
+              <div class="text-center leading-[0.95] mt-1">
+                <div class="font-display font-bold text-xl text-white">COIN UP</div>
+                <div class="font-display font-bold text-xl text-white">HOT FIRE</div>
+              </div>
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-yellow-200 via-amber-400 to-orange-600 border-4 border-amber-100 flex items-center justify-center shadow-[0_0_20px_rgba(251,191,36,0.8)] mb-1">
+                <span class="font-black text-base text-red-900">⬆ UP</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">369</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 5. WILD BANDITO (PG SOFT) -->
+          <div onclick="launchGameDemo('WILD BANDITO', 'PG SOFT', '606')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#2e1065] via-[#5b21b6] to-[#7c3aed] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/40 text-[9px] font-extrabold tracking-wider uppercase text-white/95">PG SOFT</span>
+              <div class="text-center leading-[0.95] mt-1">
+                <div class="font-display font-bold text-[25px] text-white">WILD</div>
+                <div class="font-display font-bold text-xl text-white">BANDITO</div>
+              </div>
+              <!-- Mariachi Sombrero Skull Illustration -->
+              <svg class="w-28 h-24 -mb-2" viewBox="0 0 120 100" fill="none">
+                <ellipse cx="60" cy="40" rx="46" ry="12" fill="#d97706" stroke="#fde68a" stroke-width="2"/>
+                <path d="M40 40C42 22 78 22 80 40H40Z" fill="#b45309"/>
+                <circle cx="60" cy="58" r="16" fill="#f8fafc"/>
+                <circle cx="54" cy="56" r="3" fill="#0f172a"/>
+                <circle cx="66" cy="56" r="3" fill="#0f172a"/>
+                <path d="M44 82L86 64" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">606</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 6. BALLOON (SMARTSOFT) -->
+          <div onclick="launchGameDemo('BALLOON', 'SMARTSOFT', '159')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#0284c7] via-[#0ea5e9] to-[#38bdf8] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/40 text-[9px] font-extrabold tracking-wider uppercase text-white/95">SMARTSOFT</span>
+              <div class="font-display font-bold text-[25px] text-white mt-1">BALLOON</div>
+              <div class="relative w-24 h-24 flex items-center justify-center mb-1">
+                <div class="w-14 h-16 rounded-full bg-gradient-to-b from-amber-300 to-orange-500 shadow-lg -translate-x-2"></div>
+                <div class="w-11 h-13 rounded-full bg-gradient-to-b from-purple-400 to-indigo-600 shadow-md translate-x-3 translate-y-2"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">159</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 7. FORTUNE RABBIT (PG SOFT) -->
+          <div onclick="launchGameDemo('FORTUNE RABBIT', 'PG SOFT', '1,432')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#9333ea] via-[#c026d3] to-[#db2777] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/40 text-[9px] font-extrabold tracking-wider uppercase text-white/95">PG SOFT</span>
+              <div class="text-center leading-[0.95] mt-1">
+                <div class="font-display font-bold text-xl text-white">FORTUNE</div>
+                <div class="font-display font-bold text-xl text-white">RABBIT</div>
+              </div>
+              <!-- Hip-Hop White Rabbit in Red Cap & Gold Chain -->
+              <svg class="w-28 h-24 -mb-2" viewBox="0 0 120 100" fill="none">
+                <ellipse cx="48" cy="24" rx="6" ry="18" transform="rotate(-15 48 24)" fill="white"/>
+                <ellipse cx="72" cy="24" rx="6" ry="18" transform="rotate(15 72 24)" fill="white"/>
+                <circle cx="60" cy="48" r="18" fill="white"/>
+                <path d="M44 36H76L72 28H48L44 36Z" fill="#dc2626"/>
+                <rect x="46" y="42" width="28" height="8" rx="3" fill="#0f172a"/>
+                <path d="M36 68H84L90 98H30L36 68Z" fill="#b91c1c"/>
+                <path d="M48 70Q60 84 72 70" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">1,432</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+          <!-- 8. WILD TIGER (BGAMING) -->
+          <div onclick="launchGameDemo('WILD TIGER', 'BGAMING', '46')" class="cursor-pointer group">
+            <div class="game-card relative h-[205px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#172554] via-[#1d4ed8] to-[#3b82f6] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/40 text-[9px] font-extrabold tracking-wider uppercase text-white/95">BGAMING</span>
+              <div class="text-center leading-[0.95] mt-1">
+                <div class="font-display font-bold text-[25px] text-white">WILD</div>
+                <div class="font-display font-bold text-[25px] text-white">TIGER</div>
+              </div>
+              <div class="w-20 h-20 rounded-full bg-amber-400/20 flex items-center justify-center mb-1">
+                <i class="fa-solid fa-paw text-5xl text-amber-400 drop-shadow-lg"></i>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 mt-2 px-1 text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-white">46</span>
+              <span class="text-slate-400">playing</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== LIVE CASINO ROW ==================== -->
+      <section class="space-y-3.5 pb-6">
+        <div class="flex items-center justify-between">
+          <button onclick="showToast('Opening Live Dealer Tables (Evolution, Pragmatic Live)')" class="flex items-center gap-2 text-lg sm:text-xl font-bold text-white hover:text-sky-400 transition">
+            <span>Live casino</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="scrollCarousel('liveCasinoRow', -360)" aria-label="Scroll Left" class="w-8 h-8 rounded-xl bg-[#132236] hover:bg-[#1b304c] text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button onclick="scrollCarousel('liveCasinoRow', 360)" aria-label="Scroll Right" class="w-8 h-8 rounded-xl bg-[#132236] hover:bg-[#1b304c] text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="liveCasinoRow" class="grid grid-flow-col auto-cols-[145px] sm:auto-cols-[162px] gap-3.5 overflow-x-auto no-scrollbar scroll-smooth pb-1">
+          
+          <!-- Live Card 1: CRAZY TIME -->
+          <div onclick="launchGameDemo('CRAZY TIME', 'EVOLUTION', '3,810')" class="cursor-pointer group">
+            <div class="game-card relative h-[155px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#991b1b] via-[#b91c1c] to-[#450a0a] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2 py-0.5 rounded-md bg-black/45 text-[8px] font-extrabold tracking-wider uppercase text-white/90">EVOLUTION</span>
+              <div class="text-center leading-none">
+                <div class="font-display font-bold text-xl text-amber-300">CRAZY</div>
+                <div class="font-display font-bold text-xl text-white">TIME</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-rose-600/80 text-[9px] font-bold">LIVE WHEEL</span>
+            </div>
+          </div>
+
+          <!-- Live Card 2: HINDI ROULETTE -->
+          <div onclick="launchGameDemo('HINDI ROULETTE', 'EVOLUTION', '942')" class="cursor-pointer group">
+            <div class="game-card relative h-[155px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#1e3a8a] via-[#1d4ed8] to-[#172554] p-3 flex flex-col items-center justify-between border border-white/10">
+              <div class="flex items-center gap-1">
+                <span class="text-xs">🇮🇳</span>
+                <span class="px-2 py-0.5 rounded-md bg-black/45 text-[8px] font-extrabold tracking-wider uppercase text-white/90">EVOLUTION</span>
+              </div>
+              <div class="text-center leading-none">
+                <div class="font-display font-bold text-xl text-white">HINDI</div>
+                <div class="font-display font-bold text-lg text-sky-300">ROULETTE</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-600/80 text-[9px] font-bold">₹50 – ₹5L</span>
+            </div>
+          </div>
+
+          <!-- Live Card 3: ICE FISHING -->
+          <div onclick="launchGameDemo('ICE FISHING', 'EVOLUTION', '418')" class="cursor-pointer group">
+            <div class="game-card relative h-[155px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#0369a1] via-[#0284c7] to-[#0c4a6e] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2 py-0.5 rounded-md bg-black/45 text-[8px] font-extrabold tracking-wider uppercase text-white/90">EVOLUTION</span>
+              <div class="text-center leading-none">
+                <div class="font-display font-bold text-xl text-white">ICE FISHING</div>
+              </div>
+              <i class="fa-solid fa-fish-fins text-2xl text-sky-200"></i>
+            </div>
+          </div>
+
+          <!-- Live Card 4: HINDI SPEED BACCARAT -->
+          <div onclick="launchGameDemo('HINDI BACCARAT', 'EVOLUTION', '615')" class="cursor-pointer group">
+            <div class="game-card relative h-[155px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#1e293b] via-[#334155] to-[#0f172a] p-3 flex flex-col items-center justify-between border border-white/10">
+              <div class="flex items-center gap-1">
+                <span class="text-xs">🇮🇳</span>
+                <span class="px-2 py-0.5 rounded-md bg-black/45 text-[8px] font-extrabold tracking-wider uppercase text-white/90">EVOLUTION</span>
+              </div>
+              <div class="text-center leading-none">
+                <div class="font-display font-bold text-xl text-white">HINDI</div>
+                <div class="font-display font-bold text-lg text-amber-300">BACCARAT</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-200 text-[9px] font-bold">VIP TABLE</span>
+            </div>
+          </div>
+
+          <!-- Live Card 5: LIGHTNING ROULETTE -->
+          <div onclick="launchGameDemo('LIGHTNING ROULETTE', 'EVOLUTION', '1,290')" class="cursor-pointer group">
+            <div class="game-card relative h-[155px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#312e81] via-[#4338ca] to-[#1e1b4b] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2 py-0.5 rounded-md bg-black/45 text-[8px] font-extrabold tracking-wider uppercase text-white/90">EVOLUTION</span>
+              <div class="text-center leading-none">
+                <div class="font-display font-bold text-lg text-amber-300">LIGHTNING</div>
+                <div class="font-display font-bold text-lg text-white">ROULETTE</div>
+              </div>
+              <i class="fa-solid fa-bolt text-xl text-amber-300"></i>
+            </div>
+          </div>
+
+          <!-- Live Card 6: BLACKJACK VIP -->
+          <div onclick="launchGameDemo('BLACKJACK VIP', 'EVOLUTION', '512')" class="cursor-pointer group">
+            <div class="game-card relative h-[155px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#4c1d95] via-[#6d28d9] to-[#2e1065] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2 py-0.5 rounded-md bg-black/45 text-[8px] font-extrabold tracking-wider uppercase text-white/90">EVOLUTION</span>
+              <div class="text-center leading-none">
+                <div class="font-display font-bold text-lg text-white">BLACKJACK</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-white/15 text-[9px] font-bold">7 SEATS</span>
+            </div>
+          </div>
+
+          <!-- Live Card 7: AUTO ROULETTE -->
+          <div onclick="launchGameDemo('AUTO ROULETTE', 'EVOLUTION', '884')" class="cursor-pointer group">
+            <div class="game-card relative h-[155px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#831843] via-[#be185d] to-[#500724] p-3 flex flex-col items-center justify-between border border-white/10">
+              <span class="px-2 py-0.5 rounded-md bg-black/45 text-[8px] font-extrabold tracking-wider uppercase text-white/90">EVOLUTION</span>
+              <div class="text-center leading-none">
+                <div class="font-display font-bold text-lg text-white">ROULETTE</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-white/15 text-[9px] font-bold">FAST SPIN</span>
+            </div>
+          </div>
+
+          <!-- Live Card 8: SUPER ANDAR BAHAR -->
+          <div onclick="launchGameDemo('SUPER ANDAR BAHAR', 'EVOLUTION', '1,105')" class="cursor-pointer group">
+            <div class="game-card relative h-[155px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#1e1b4b] via-[#312e81] to-[#0f172a] p-3 flex flex-col items-center justify-between border border-white/10">
+              <div class="flex items-center gap-1">
+                <span class="text-xs">🇮🇳</span>
+                <span class="px-2 py-0.5 rounded-md bg-black/45 text-[8px] font-extrabold tracking-wider uppercase text-white/90">EVOLUTION</span>
+              </div>
+              <div class="text-center leading-none">
+                <div class="font-display font-bold text-xl text-amber-300">SUPER</div>
+                <div class="font-display font-bold text-sm text-white">ANDAR BAHAR</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 text-[9px] font-bold">4000x</span>
+            </div>
+          </div>
+  <!-- ==================== LOGIN & REGISTRATION MODAL (AUTO-OPENS ON LOAD) ==================== -->
+  <div id="authModalBackdrop" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div id="authModalCard" class="modal-animate w-full max-w-[390px] rounded-2xl bg-[#0b1623] border border-[#182b3e] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.85)] relative">
+      
+      <!-- Modal Header: Title & Top-Right Close Button -->
+      <div class="flex items-center justify-between mb-5">
+        <h2 id="authModalTitle" class="text-2xl font-bold text-white tracking-tight">Login</h2>
+        <button onclick="closeAuthModal()" aria-label="Close Modal" class="w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Segmented Tab Switcher: Phone / Email -->
+      <div class="grid grid-cols-2 p-1 rounded-xl bg-[#08111b] border border-white/[0.04] mb-4">
+        <button id="tabPhone" type="button" onclick="switchAuthMethod('phone')" class="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#1e4263] text-white text-sm font-semibold transition">
+          <i class="fa-solid fa-phone text-xs"></i>
+          <span>Phone</span>
+        </button>
+        <button id="tabEmail" type="button" onclick="switchAuthMethod('email')" class="flex items-center justify-center gap-2 py-2.5 rounded-lg text-slate-300 hover:text-white text-sm font-semibold transition">
+          <i class="fa-solid fa-envelope text-xs"></i>
+          <span>Email</span>
+        </button>
+      </div>
+
+      <!-- Auth Form -->
+      <form id="authForm" onsubmit="submitAuthForm(event)" class="space-y-3.5">
+        
+        <!-- Phone Input Group (Visible when Phone tab active) -->
+        <div id="phoneInputGroup" class="relative flex items-center h-12 rounded-xl bg-[#0d1a28] border border-[#1b3147] focus-within:border-[#0075ff] px-3 transition">
+          <!-- Country Flag Dropdown Trigger with Crisp Circular Indian Flag SVG -->
+          <button type="button" onclick="toggleCountryDropdown()" class="flex items-center gap-2 pr-3 border-r border-white/10 text-sm text-white shrink-0">
+            <span id="selectedFlag" class="inline-flex items-center justify-center">
+              <svg class="w-5 h-5 rounded-full overflow-hidden" viewBox="0 0 24 24">
+                <rect width="24" height="8" fill="#FF9933"/>
+                <rect y="8" width="24" height="8" fill="#FFFFFF"/>
+                <rect y="16" width="24" height="8" fill="#138808"/>
+                <circle cx="12" cy="12" r="2.6" stroke="#000080" stroke-width="1.2" fill="none"/>
+              </svg>
+            </span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+          </button>
+
+          <!-- Country Dial Code + Phone Number -->
+          <span id="selectedDialCode" class="pl-3 pr-1.5 text-sm font-medium text-white select-none">+91</span>
+          <input id="phoneInput" type="tel" placeholder="00000 00000" class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
+
+          <!-- Country Selector Dropdown Menu -->
+          <div id="countryDropdown" class="hidden absolute left-0 top-14 w-56 rounded-xl bg-[#101f31] border border-white/10 shadow-2xl py-1.5 z-20">
+            <button type="button" onclick="selectCountry('🇮🇳', '+91', '00000 00000')" class="w-full px-3.5 py-2 text-left text-xs text-white hover:bg-[#1b314c] flex items-center justify-between">
+              <span>🇮🇳 India</span><span class="text-slate-400">+91</span>
+            </button>
+            <button type="button" onclick="selectCountry('🇧🇩', '+880', '0000 000000')" class="w-full px-3.5 py-2 text-left text-xs text-white hover:bg-[#1b314c] flex items-center justify-between">
+              <span>🇧🇩 Bangladesh</span><span class="text-slate-400">+880</span>
+            </button>
+            <button type="button" onclick="selectCountry('🇦🇪', '+971', '00 000 0000')" class="w-full px-3.5 py-2 text-left text-xs text-white hover:bg-[#1b314c] flex items-center justify-between">
+              <span>🇦🇪 UAE</span><span class="text-slate-400">+971</span>
+            </button>
+            <button type="button" onclick="selectCountry('🇬🇧', '+44', '0000 000000')" class="w-full px-3.5 py-2 text-left text-xs text-white hover:bg-[#1b314c] flex items-center justify-between">
+              <span>🇬🇧 United Kingdom</span><span class="text-slate-400">+44</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Email Input Group (Visible when Email tab active) -->
+        <div id="emailInputGroup" class="hidden items-center h-12 rounded-xl bg-[#071019] border border-white/[0.07] focus-within:border-[#0075ff] px-3.5 transition">
+          <div class="pr-3 border-r border-white/10 text-slate-400">
+            <i class="fa-solid fa-envelope text-sm"></i>
+          </div>
+          <input id="emailInput" type="email" placeholder="example@mail.com" class="w-full pl-3 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
+        </div>
+
+        <!-- Password Input Group -->
+        <div class="flex items-center h-12 rounded-xl bg-[#0d1a28] border border-[#1b3147] focus-within:border-[#0075ff] px-3.5 transition">
+          <div class="pr-3 border-r border-white/10 text-slate-400">
+            <i class="fa-solid fa-lock text-sm"></i>
+          </div>
+          <input id="passwordInput" type="password" placeholder="Password" class="w-full pl-3 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
+          <button type="button" onclick="togglePasswordVisibility()" aria-label="Toggle Password Visibility" class="text-slate-400 hover:text-white pl-2 transition">
+            <i id="passwordEyeIcon" class="fa-regular fa-eye text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Optional Promo Code Field (Visible in Registration Mode) -->
+        <div id="promoCodeGroup" class="hidden items-center h-11 rounded-xl bg-[#071019] border border-dashed border-[#0075ff]/40 px-3.5">
+          <i class="fa-solid fa-ticket text-xs text-[#0075ff] mr-2.5"></i>
+          <input type="text" value="WIN500VIP" placeholder="Promo code (optional)" class="w-full bg-transparent text-xs font-semibold text-sky-300 placeholder-slate-500 focus:outline-none" />
+          <span class="text-[10px] font-bold text-emerald-400 shrink-0">+500% ACTIVE</span>
+        </div>
+
+        <!-- Forgot Password Link -->
+        <div id="forgotPasswordRow" class="flex justify-end">
+          <button type="button" onclick="showToast('Password reset link sent to your registered contact!')" class="text-xs font-semibold text-[#1a84ff] hover:underline">
+            Forgot your password?
+          </button>
+        </div>
+
+        <!-- Primary Submit Button ("Log in" / "Register") -->
+        <button id="authSubmitBtn" type="submit" class="w-full h-12 rounded-xl bg-[#0075ff] hover:bg-[#1a84ff] text-white font-bold text-sm shadow-[0_6px_20px_rgba(0,117,255,0.4)] transition active:scale-[0.99]">
+          Log in
+        </button>
+      </form>
+
+      <!-- Horizontal Divider with "or" -->
+      <div class="flex items-center gap-3 my-5">
+        <div class="h-px bg-white/[0.08] flex-1"></div>
+        <span class="text-xs font-medium text-slate-400">or</span>
+        <div class="h-px bg-white/[0.08] flex-1"></div>
+      </div>
+
+      <!-- 7 Square Social Login Buttons -->
+      <div class="grid grid-cols-7 gap-2">
+        <!-- 1. Google -->
+        <button type="button" onclick="socialQuickLogin('Google')" title="Continue with Google" class="aspect-square rounded-xl bg-[#184361] hover:bg-[#22587e] text-white flex items-center justify-center transition">
+          <i class="fa-brands fa-google text-sm"></i>
+        </button>
+        <!-- 2. VK -->
+        <button type="button" onclick="socialQuickLogin('VK')" title="Continue with VK" class="aspect-square rounded-xl bg-[#184361] hover:bg-[#22587e] text-white flex items-center justify-center transition">
+          <i class="fa-brands fa-vk text-sm"></i>
+        </button>
+        <!-- 3. Telegram -->
+        <button type="button" onclick="socialQuickLogin('Telegram')" title="Continue with Telegram" class="aspect-square rounded-xl bg-[#184361] hover:bg-[#22587e] text-white flex items-center justify-center transition">
+          <i class="fa-brands fa-telegram text-sm"></i>
+        </button>
+        <!-- 4. Yandex (Я) -->
+        <button type="button" onclick="socialQuickLogin('Yandex')" title="Continue with Yandex" class="aspect-square rounded-xl bg-[#184361] hover:bg-[#22587e] text-white font-bold text-sm flex items-center justify-center transition">
+          Я
+        </button>
+        <!-- 5. WalletConnect / Wave -->
+        <button type="button" onclick="socialQuickLogin('WalletConnect')" title="Continue with Wallet" class="aspect-square rounded-xl bg-[#184361] hover:bg-[#22587e] text-white flex items-center justify-center transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12c3.8-3.8 10.2-3.8 14 0"/>
+            <path d="M8.5 15.5c2-2 5-2 7 0"/>
+          </svg>
+        </button>
+        <!-- 6. MetaMask Fox -->
+        <button type="button" onclick="socialQuickLogin('MetaMask')" title="Continue with MetaMask" class="aspect-square rounded-xl bg-[#184361] hover:bg-[#22587e] text-white flex items-center justify-center transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 4l5 3 3-1 3 1 5-3-1.5 7.5 1.5 3.5-4.5 4.5-3.5-1.5-3.5 1.5L4 15l1.5-3.5L4 4z"/>
+          </svg>
+        </button>
+        <!-- 7. Shield / 1win ID -->
+        <button type="button" onclick="socialQuickLogin('1win ID')" title="Continue with 1win Shield ID" class="aspect-square rounded-xl bg-[#184361] hover:bg-[#22587e] text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-shield-halved text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Modal Footer Switcher -->
+      <div class="mt-6 text-center text-xs">
+        <p id="authFooterPrompt" class="text-slate-400">Don't have an account?</p>
+        <button id="authFooterSwitchBtn" type="button" onclick="toggleAuthMode()" class="mt-1 font-bold text-sm text-[#1a84ff] hover:underline">
+          Register
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE GAME LAUNCH PREVIEW MODAL ==================== -->
+  <div id="gameModalBackdrop" onclick="if(event.target===this) closeGameModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="modal-animate w-full max-w-md rounded-2xl bg-[#0e1b2d] border border-white/10 p-6 text-center space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span id="gameModalProvider" class="px-2.5 py-1 rounded-lg bg-[#16273e] text-[10px] font-bold uppercase tracking-wider text-sky-300">1WIN GAMES</span>
+        <button onclick="closeGameModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="py-4">
+        <div class="w-16 h-16 rounded-2xl bg-[#0075ff]/20 border border-[#0075ff]/40 text-[#0075ff] flex items-center justify-center mx-auto mb-3 text-2xl">
+          <i class="fa-solid fa-gamepad"></i>
+        </div>
+        <h3 id="gameModalTitle" class="text-2xl font-black tracking-tight text-white">LUCKY JET</h3>
+        <p id="gameModalPlayers" class="text-xs text-emerald-400 font-semibold mt-1">● 2,494 players online right now</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button onclick="closeGameModal(); openAuthModal('login')" class="py-3 rounded-xl bg-[#0075ff] hover:bg-[#1a84ff] text-white text-xs font-bold shadow-lg transition">
+          Play for Real
+        </button>
+        <button onclick="closeGameModal(); showToast('Demo Mode Launched — ₹10,000 Fun Balance Loaded!')" class="py-3 rounded-xl bg-[#16273e] hover:bg-[#1f3654] text-white text-xs font-bold transition">
+          Free Demo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NON-INTRUSIVE TOAST NOTIFICATION ==================== -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#13253c] border border-sky-400/30 text-white text-xs font-semibold shadow-2xl">
+      <span class="w-2 h-2 rounded-full bg-[#0075ff]"></span>
+      <span id="toastMessage">Action completed</span>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // State Variables
+    let isSidebarCollapsed = false;
+    let currentAuthMode = 'login'; // 'login' | 'register'
+    let currentAuthMethod = 'phone'; // 'phone' | 'email'
+    let toastTimer = null;
+
+    // 1. Top Nav Pill Switcher
+    function setActiveNav(navKey) {
+      document.querySelectorAll('.top-nav-pill').forEach(btn => {
+        if (btn.dataset.nav === navKey) {
+          btn.classList.add('bg-[#1e4263]', 'text-white', 'font-bold', 'shadow-sm');
+          btn.classList.remove('text-slate-300', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-[#1e4263]', 'text-white', 'font-bold', 'shadow-sm');
+          btn.classList.add('text-slate-300', 'font-semibold');
+        }
+      });
+
+      if (navKey === 'casino') scrollToSection('gamesSection');
+      if (navKey === 'sports') scrollToSection('matchesSection');
+      if (navKey === 'freemoney') showToast('Free Money Giveaway: Range Rover & Cash Prizes!');
+    }
+      });
+
+      if (navKey === 'casino') scrollToSection('gamesSection');
+      if (navKey === 'sports') scrollToSection('matchesSection');
+      if (navKey === 'markets') showToast('1win Markets & Crypto Trading Terminal');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      closeMobileSidebar();
+    }
+
+    // 2. Horizontal Carousel Scroll Helper
+    function scrollCarousel(containerId, offset) {
+      const container = document.getElementById(containerId);
+      if (container) {
+        container.scrollBy({ left: offset, behavior: 'smooth' });
+      }
+    }
+
+    // 3. Desktop Sidebar Collapse / Expand (<< / >>)
+    function toggleSidebarCollapse() {
+      isSidebarCollapsed = !isSidebarCollapsed;
+      const sidebar = document.getElementById('leftSidebar');
+      const icon = document.getElementById('collapseIcon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      const collapsedOnly = document.querySelectorAll('.sidebar-collapsed-only');
+
+      if (isSidebarCollapsed) {
+        sidebar.classList.remove('w-[250px]');
+        sidebar.classList.add('w-[74px]');
+        icon.classList.remove('fa-angles-left');
+        icon.classList.add('fa-angles-right');
+        labels.forEach(el => el.classList.add('hidden'));
+        collapsedOnly.forEach(el => el.classList.remove('hidden'));
+      } else {
+        sidebar.classList.remove('w-[74px]');
+        sidebar.classList.add('w-[250px]');
+        icon.classList.remove('fa-angles-right');
+        icon.classList.add('fa-angles-left');
+        labels.forEach(el => el.classList.remove('hidden'));
+        collapsedOnly.forEach(el => el.classList.add('hidden'));
+      }
+    }
+
+    // 4. Mobile Sidebar Drawer Controls
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const leftSidebar = document.getElementById('leftSidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      leftSidebar.classList.remove('-translate-x-full');
+      sidebarBackdrop.classList.remove('hidden');
+    });
+
+    function closeMobileSidebar() {
+      leftSidebar.classList.add('-translate-x-full');
+      sidebarBackdrop.classList.add('hidden');
+    }
+
+    // 5. Language Quick Toggle
+    function toggleLanguage() {
+      const langEl = document.getElementById('langText');
+      langEl.textContent = langEl.textContent === 'EN' ? 'HI' : 'EN';
+      showToast(`Language switched to ${langEl.textContent === 'EN' ? 'English (EN)' : 'Hindi (HI)'}`);
+    }
+
+    // 6. Login & Registration Modal Controls
+    function openAuthModal(mode = 'login') {
+      currentAuthMode = mode;
+      updateAuthModalUI();
+      const backdrop = document.getElementById('authModalBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      closeMobileSidebar();
+    }
+
+    function closeAuthModal() {
+      const backdrop = document.getElementById('authModalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      document.getElementById('countryDropdown').classList.add('hidden');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target === document.getElementById('authModalBackdrop')) {
+        closeAuthModal();
+      }
+    }
+
+    function toggleAuthMode() {
+      currentAuthMode = currentAuthMode === 'login' ? 'register' : 'login';
+      updateAuthModalUI();
+    }
+
+    function updateAuthModalUI() {
+      const title = document.getElementById('authModalTitle');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const footerPrompt = document.getElementById('authFooterPrompt');
+      const footerSwitchBtn = document.getElementById('authFooterSwitchBtn');
+      const forgotRow = document.getElementById('forgotPasswordRow');
+      const promoGroup = document.getElementById('promoCodeGroup');
+
+      if (currentAuthMode === 'login') {
+        title.textContent = 'Login';
+        submitBtn.textContent = 'Log in';
+        footerPrompt.textContent = "Don't have an account?";
+        footerSwitchBtn.textContent = 'Register';
+        forgotRow.classList.remove('hidden');
+        promoGroup.classList.add('hidden');
+        promoGroup.classList.remove('flex');
+      } else {
+        title.textContent = 'Registration';
+        submitBtn.textContent = 'Register';
+        footerPrompt.textContent = 'Already have an account?';
+        footerSwitchBtn.textContent = 'Log in';
+        forgotRow.classList.add('hidden');
+        promoGroup.classList.remove('hidden');
+        promoGroup.classList.add('flex');
+      }
+    }
+
+    function switchAuthMethod(method) {
+      currentAuthMethod = method;
+      const tabPhone = document.getElementById('tabPhone');
+      const tabEmail = document.getElementById('tabEmail');
+      const phoneGroup = document.getElementById('phoneInputGroup');
+      const emailGroup = document.getElementById('emailInputGroup');
+
+      if (method === 'phone') {
+        tabPhone.classList.add('bg-[#1e4263]', 'text-white');
+        tabPhone.classList.remove('text-slate-300');
+        tabEmail.classList.remove('bg-[#1e4263]', 'text-white');
+        tabEmail.classList.add('text-slate-300');
+
+        phoneGroup.classList.remove('hidden');
+        phoneGroup.classList.add('flex');
+        emailGroup.classList.add('hidden');
+        emailGroup.classList.remove('flex');
+      } else {
+        tabEmail.classList.add('bg-[#1e4263]', 'text-white');
+        tabEmail.classList.remove('text-slate-300');
+        tabPhone.classList.remove('bg-[#1e4263]', 'text-white');
+        tabPhone.classList.add('text-slate-300');
+
+        emailGroup.classList.remove('hidden');
+        emailGroup.classList.add('flex');
+        phoneGroup.classList.add('hidden');
+        phoneGroup.classList.remove('flex');
+      }
+    }
+
+    function toggleCountryDropdown() {
+      document.getElementById('countryDropdown').classList.toggle('hidden');
+    }
+
+    function selectCountry(flag, code, placeholder) {
+      document.getElementById('selectedFlag').textContent = flag;
+      document.getElementById('selectedDialCode').textContent = code;
+      document.getElementById('phoneInput').placeholder = placeholder;
+      document.getElementById('countryDropdown').classList.add('hidden');
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('passwordInput');
+      const icon = document.getElementById('passwordEyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    function submitAuthForm(e) {
+      e.preventDefault();
+      const userIdentifier = currentAuthMethod === 'phone'
+        ? (document.getElementById('phoneInput').value.trim() || '+91 98765 43210')
+        : (document.getElementById('emailInput').value.trim() || 'player@1win.pro');
+
+      completeUserSession(userIdentifier);
+    }
+
+    function socialQuickLogin(provider) {
+      completeUserSession(`${provider} User`);
+    }
+
+    function completeUserSession(label) {
+      closeAuthModal();
+      const container = document.getElementById('authButtonsContainer');
+      container.innerHTML = `
+        <div class="flex items-center gap-2 bg-[#132338] border border-white/10 rounded-xl px-3 py-1.5">
+          <div class="text-right">
+            <p class="text-[10px] text-slate-400 leading-none">Main Balance</p>
+            <p class="text-xs font-extrabold text-emerald-400">₹ 15,000.00</p>
+          </div>
+          <button onclick="showToast('Deposit Cashier Opened')" class="px-3 py-1.5 rounded-lg bg-[#0075ff] hover:bg-[#1a84ff] text-xs font-bold text-white transition">
+            Deposit
+          </button>
+        </div>
+      `;
+      showToast(`Welcome, ${label}! Session active.`);
+    }
+
+    // Ensure Login Modal is automatically open immediately on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      openAuthModal('login');
+    });
+  </script>
+</body>
+</html>
