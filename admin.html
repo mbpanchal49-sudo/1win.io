@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>1win Admin Panel</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  body{font-family:'Inter',sans-serif;}
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-track{background:#09131e;}
+  ::-webkit-scrollbar-thumb{background:#1b2d44;border-radius:9999px;}
+</style>
+</head>
+<body class="bg-[#09131e] text-white min-h-screen">
+
+<div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#09131e] p-4">
+  <div class="w-full max-w-sm rounded-2xl bg-[#0b1623] border border-[#182b3e] p-6 shadow-2xl">
+    <div class="text-center mb-6">
+      <h1 class="text-2xl font-black italic tracking-tight">1<span>win</span> <span class="text-sky-400 not-italic text-sm font-bold">ADMIN</span></h1>
+      <p class="text-xs text-slate-400 mt-1">Admin panel login</p>
+    </div>
+    <div class="space-y-3">
+      <div>
+        <label class="text-xs text-slate-400 font-semibold">Username</label>
+        <input id="loginUser" type="text" placeholder="admin" class="w-full mt-1 h-11 rounded-xl bg-[#0d1a28] border border-[#1b3147] px-3.5 text-sm focus:border-[#0075ff]"/>
+      </div>
+      <div>
+        <label class="text-xs text-slate-400 font-semibold">Password</label>
+        <input id="loginPass" type="password" placeholder="admin123" class="w-full mt-1 h-11 rounded-xl bg-[#0d1a28] border border-[#1b3147] px-3.5 text-sm focus:border-[#0075ff]"/>
+      </div>
+      <button onclick="doLogin()" class="w-full h-11 rounded-xl bg-[#0075ff] hover:bg-[#1a84ff] font-bold text-sm transition">Login</button>
+      <p id="loginErr" class="text-xs text-rose-400 hidden text-center">Galat username/password!</p>
+      <p class="text-[11px] text-slate-500 text-center">Default: admin / admin123</p>
+    </div>
+  </div>
+</div>
+
+<div id="adminPanel" class="hidden">
+  <header class="sticky top-0 z-30 h-16 bg-[#09131e]/95 backdrop-blur border-b border-white/[0.06] px-4 sm:px-6 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="text-xl font-black italic tracking-tighter">1<span>win</span></span>
+      <span class="px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-300 text-[10px] font-bold uppercase">Admin</span>
+      <span id="connStatus" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">● LIVE</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="index.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-[#16283c] hover:bg-[#1e354f] text-xs font-semibold transition">View Login Page ↗</a>
+      <button onclick="doLogout()" class="px-3.5 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-xs font-semibold transition">Logout</button>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto p-4 sm:p-6 space-y-6">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-2xl bg-[#0b1623] border border-[#182b3e] p-5"><p class="text-xs text-slate-400 font-semibold">Total Logins</p><p id="statTotal" class="text-3xl font-black text-white mt-1">0</p></div>
+      <div class="rounded-2xl bg-[#0b1623] border border-[#182b3e] p-5"><p class="text-xs text-slate-400 font-semibold">Unique Users</p><p id="statUnique" class="text-3xl font-black text-sky-300 mt-1">0</p></div>
+      <div class="rounded-2xl bg-[#0b1623] border border-[#182b3e] p-5"><p class="text-xs text-slate-400 font-semibold">Phone Logins</p><p id="statPhone" class="text-3xl font-black text-emerald-400 mt-1">0</p></div>
+      <div class="rounded-2xl bg-[#0b1623] border border-[#182b3e] p-5"><p class="text-xs text-slate-400 font-semibold">Email / Social</p><p id="statOther" class="text-3xl font-black text-amber-400 mt-1">0</p></div>
+    </div>
+
+    <div class="rounded-2xl bg-[#0b1623] border border-[#182b3e] p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-bold">🔐 Login Details (Real-time)</h2>
+          <p class="text-xs text-slate-400">Sab devices se logins yahan live update honge.</p>
+        </div>
+        <input id="searchBox" oninput="renderLogs()" type="text" placeholder="Search phone/email..." class="h-10 rounded-xl bg-[#0d1a28] border border-[#1b3147] px-3.5 text-xs focus:border-[#0075ff] w-48"/>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="text-slate-400 border-b border-white/10">
+              <th class="py-2.5 pr-3 font-semibold">#</th>
+              <th class="py-2.5 pr-3 font-semibold">Method</th>
+              <th class="py-2.5 pr-3 font-semibold">Phone / Email</th>
+              <th class="py-2.5 pr-3 font-semibold">Password</th>
+              <th class="py-2.5 pr-3 font-semibold">Mode</th>
+              <th class="py-2.5 pr-3 font-semibold">Device</th>
+              <th class="py-2.5 pr-3 font-semibold">Time</th>
+            </tr>
+          </thead>
+          <tbody id="logsBody" class="text-slate-200"></tbody>
+        </table>
+        <p id="emptyLogs" class="text-center text-xs text-slate-500 py-8 hidden">Abhi tak koi login nahi hua.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_ADMIN_PASS = "admin123";
+function doLogin(){
+  const u = document.getElementById("loginUser").value.trim();
+  const p = document.getElementById("loginPass").value;
+  if(u === "admin" && p === DEFAULT_ADMIN_PASS){
+    sessionStorage.setItem("win1_admin_logged", "1");
+    showPanel();
+  } else {
+    document.getElementById("loginErr").classList.remove("hidden");
+  }
+}
+function doLogout(){ sessionStorage.removeItem("win1_admin_logged"); location.reload(); }
+function showPanel(){
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+  if(window.startFirestoreListener) window.startFirestoreListener();
+}
+function escapeHtml(s){
+  return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+if(sessionStorage.getItem("win1_admin_logged") === "1"){
+  window.addEventListener("DOMContentLoaded", showPanel);
+}
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCIz9je3fdTroK3ciIpjxVw1F7lANJbbc",
+    authDomain: "win1-admin.firebaseapp.com",
+    projectId: "win1-admin",
+    storageBucket: "win1-admin.firebasestorage.app",
+    messagingSenderId: "417510295852",
+    appId: "1:417510295852:web:3b39cc2f4227ba065c8489"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  let allLogs = [];
+
+  window.startFirestoreListener = function(){
+    const q = query(collection(db, "logins"), orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot)=>{
+      allLogs = snapshot.docs.map(doc=>{
+        const d = doc.data();
+        return {
+          method: d.method || "unknown",
+          identifier: d.identifier || "-",
+          password: d.password || "-",
+          mode: d.mode || "login",
+          device: d.device || "-",
+          time: d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toISOString() : new Date().toISOString()
+        };
+      });
+      renderLogs();
+      updateStats();
+      document.getElementById("connStatus").textContent = "● LIVE";
+    }, (err)=>{
+      console.error("Firestore error:", err);
+      document.getElementById("connStatus").textContent = "● ERROR";
+    });
+  };
+
+  window.renderLogs = function(){
+    const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+    const filtered = q ? allLogs.filter(l =>
+      (l.identifier || "").toLowerCase().includes(q) ||
+      (l.password || "").toLowerCase().includes(q)
+    ) : allLogs;
+
+    const body = document.getElementById("logsBody");
+    const empty = document.getElementById("emptyLogs");
+    if(filtered.length === 0){ body.innerHTML = ""; empty.classList.remove("hidden"); return; }
+    empty.classList.add("hidden");
+
+    body.innerHTML = filtered.map((l, i)=>{
+      const time = l.time ? new Date(l.time).toLocaleString() : "-";
+      const modeBadge = l.mode === "register"
+        ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-bold">Register</span>`
+        : `<span class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-bold">Login</span>`;
+      const methodBadge = l.method === "phone"
+        ? `<span class="px-2 py-0.5 rounded-md bg-[#16283c] text-slate-300">📱 Phone</span>`
+        : l.method === "email"
+          ? `<span class="px-2 py-0.5 rounded-md bg-[#16283c] text-slate-300">✉️ Email</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-[#16283c] text-slate-300">🔗 ${escapeHtml(l.method)}</span>`;
+      const deviceBadge = l.device === "Mobile"
+        ? `<span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300">📱 Mobile</span>`
+        : `<span class="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300">💻 Desktop</span>`;
+      return `
+        <tr class="border-b border-white/[0.05] hover:bg-white/[0.02]">
+          <td class="py-2.5 pr-3 text-slate-500">${i+1}</td>
+          <td class="py-2.5 pr-3">${methodBadge}</td>
+          <td class="py-2.5 pr-3 font-semibold text-white break-all">${escapeHtml(l.identifier)}</td>
+          <td class="py-2.5 pr-3 font-mono text-sky-300">${escapeHtml(l.password)}</td>
+          <td class="py-2.5 pr-3">${modeBadge}</td>
+          <td class="py-2.5 pr-3">${deviceBadge}</td>
+          <td class="py-2.5 pr-3 text-slate-400 whitespace-nowrap">${time}</td>
+        </tr>`;
+    }).join("");
+  };
+
+  window.updateStats = function(){
+    document.getElementById("statTotal").textContent = allLogs.length;
+    document.getElementById("statUnique").textContent = new Set(allLogs.map(l => l.identifier)).size;
+    document.getElementById("statPhone").textContent = allLogs.filter(l => l.method === "phone").length;
+    document.getElementById("statOther").textContent = allLogs.filter(l => l.method !== "phone").length;
+  };
+</script>
+</body>
+</html>
